@@ -1,0 +1,15 @@
+{
+  "id": "deterministic-linear-space-dynamic-membership-exponent",
+  "title": "Amortized cell-probe complexity of deterministic linear-space dynamic membership",
+  "statement": "Work in Yao's cell-probe model. For $N \\ge 2$ let $w = 2\\lceil \\log_2 N \\rceil$; keys are $w$-bit words. A *deterministic dynamic membership structure* for $N$ keys uses $S$ cells of $w$ bits, starts from a fixed initial memory, and supports $\\mathrm{insert}(x)$ and $\\mathrm{member}(x)$; each operation is a deterministic adaptive decision tree that reads and writes cells, and its cost is the number of cells it accesses. It must answer every $\\mathrm{member}$ query correctly on every sequence of at most $2N$ operations containing at most $N$ distinct insertions.\n\nFor a constant $C \\ge 1$, let $T_C(N)$ be the least $t$ such that some such structure with $S \\le CN$ cells performs every such sequence with total cost at most $t \\cdot N$ (so $t$ is the amortized number of probes per operation).\n\n**Problem.** Determine the order of growth of $T_C(N)$ for fixed large $C$. Known: $\\Omega(\\log\\log\\log N) \\le T_C(N) \\le O\\big((\\log\\log N)^2/\\log\\log\\log N\\big)$. In particular, is $T_C(N) = \\Theta(\\log\\log\\log N)$, or is $T_C(N) = (\\log\\log N)^{\\Omega(1)}$?",
+  "why_open": "Whether a deterministic linear-space dictionary with constant-time operations exists is an old question (Sundar 1991) and the first problem on Thorup's 2013 list of open problems in memory of Mihai Patrascu. Yingchareonthawornchai and Zuzic (arXiv:2612.15100, December 2026) proved that for $w = 2\\lceil\\log_2 N\\rceil$ and $O(N)$ cells, some sequence of $2N$ insertions and lookups costs $\\Omega(N\\log\\log\\log N)$ probes, so constant amortized time is impossible. The best deterministic upper bound they cite for these parameters is $O((\\log\\log N)^2/\\log\\log\\log N)$ per operation, from the exponential search trees of Andersson and Thorup (J. ACM 2007). The paper states that an exponential gap remains between the two bounds and refers to its open-problems section (Section 7). As of December 2026 no tighter bound is known to the proposer. The same bounds transfer to deterministic key-value dictionaries by an elementary reduction.",
+  "references": [
+    "https://arxiv.org/abs/2612.15100",
+    "https://arxiv.org/abs/cs/0210006",
+    "https://github.com/whiteshade15/kv-dictionary-lower-bounds"
+  ],
+  "fields": ["Computer Science", "Computational Complexity"],
+  "authors": ["Sorrachai Yingchareonthawornchai", "Goran Zuzic"],
+  "year": 2026,
+  "proposer": "whiteshade15"
+}
